@@ -1,0 +1,893 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Al Mutmainah | Personal Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --pink: #d99bb2;
+    --dark: #86566c;
+    --soft: #fff5f8;
+    --light: #f8e6ed;
+    --text: #59434e;
+    --white: #fff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    background: var(--soft);
+}
+
+/* NAVBAR */
+
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,.93);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 3px 20px #9d65751a;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.menu {
+    display: none;
+    font-size: 27px;
+    color: var(--dark);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* HOME */
+
+#home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    padding: 130px 8% 80px;
+    background:
+        radial-gradient(circle at 10% 15%, #f2d1df, transparent 35%),
+        linear-gradient(135deg, #fff8fa, #f5e1e9);
+}
+
+.home-text {
+    max-width: 600px;
+}
+
+.subtitle {
+    color: var(--pink);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.home-text h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark);
+    font-size: 65px;
+    line-height: 1.15;
+    margin: 22px 0;
+}
+
+.home-text h1 span {
+    color: var(--pink);
+}
+
+.home-text h3 {
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 18px;
+    color: var(--dark);
+}
+
+.home-text p {
+    font-size: 14px;
+    line-height: 2;
+    color: #806d76;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 13px 28px;
+    background: var(--pink);
+    color: white;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: .3s;
+    margin-right: 8px;
+}
+
+.btn:hover {
+    background: var(--dark);
+    transform: translateY(-4px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--pink);
+    color: var(--dark);
+}
+
+.btn-outline:hover {
+    color: white;
+}
+
+.profile-frame {
+    width: 330px;
+    height: 440px;
+    padding: 10px;
+    background: white;
+    border-radius: 180px 180px 35px 35px;
+    box-shadow: 0 20px 45px #ad708d40;
+    transform: rotate(2deg);
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 175px 175px 28px 28px;
+    transform: rotate(-2deg);
+}
+
+/* GENERAL */
+
+section {
+    padding: 100px 8%;
+    scroll-margin-top: 65px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark);
+    font-size: 40px;
+}
+
+.section-title p {
+    font-size: 13px;
+    color: #ad8d9b;
+    margin-top: 10px;
+}
+
+/* ABOUT */
+
+#about {
+    background: white;
+}
+
+.about-container {
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-container h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    color: var(--dark);
+    margin-bottom: 20px;
+}
+
+.about-container p {
+    font-size: 14px;
+    line-height: 2.1;
+    color: #806d76;
+    margin-bottom: 15px;
+}
+
+.quote {
+    background: var(--soft);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 30px;
+    color: var(--dark);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+}
+
+/* BIODATA */
+
+#biodata {
+    background: var(--soft);
+}
+
+.bio-card {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px #bd84951a;
+}
+
+.bio-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 5px;
+    border-bottom: 1px solid #f4e5eb;
+    font-size: 13px;
+}
+
+.bio-item strong {
+    color: var(--dark);
+}
+
+.bio-item span {
+    text-align: right;
+}
+
+/* EDUCATION */
+
+#education {
+    background: white;
+}
+
+.education-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.edu-card {
+    padding: 28px;
+    margin-bottom: 20px;
+    background: var(--soft);
+    border-left: 5px solid var(--pink);
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.edu-card:hover {
+    transform: translateX(8px);
+}
+
+.edu-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark);
+    font-size: 22px;
+}
+
+.edu-card p {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #907984;
+}
+
+.edu-card .tag {
+    display: inline-block;
+    background: #f3dce6;
+    color: var(--dark);
+    padding: 5px 13px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    font-size: 11px;
+}
+
+/* SKILLS */
+
+#skills {
+    background: var(--soft);
+}
+
+.skills-container {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    background: white;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #b97c941a;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-9px);
+}
+
+.skill-card .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    color: var(--dark);
+    font-size: 17px;
+}
+
+.skill-card p {
+    color: #967e89;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+/* CONTACT */
+
+#contact {
+    background: linear-gradient(135deg,#f5e0e9,#fff7fa);
+}
+
+.contact-box {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-box p {
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: white;
+    border-radius: 15px;
+    padding: 18px 22px;
+    margin-bottom: 15px;
+    text-align: left;
+    text-decoration: none;
+    color: var(--text);
+    transition: .3s;
+}
+
+.contact-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #ad708d25;
+}
+
+.contact-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: var(--light);
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.contact-item small {
+    display: block;
+    color: #a58b96;
+    margin-bottom: 4px;
+}
+
+.contact-item strong {
+    color: var(--dark);
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #805267;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer span {
+    color: #ffc5dc;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+
+    .menu {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+        gap: 22px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    #home {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 45px;
+    }
+
+    .home-text h1 {
+        font-size: 45px;
+    }
+
+    .profile-frame {
+        width: 260px;
+        height: 350px;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 500px) {
+
+    section {
+        padding: 80px 6%;
+    }
+
+    .home-text h1 {
+        font-size: 39px;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .bio-card {
+        padding: 20px;
+    }
+
+    .bio-item {
+        font-size: 11px;
+    }
+
+    .section-title h2 {
+        font-size: 32px;
+    }
+
+    .contact-item strong {
+        font-size: 11px;
+        word-break: break-word;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav>
+    <div class="logo">Al Mutmainah ♡</div>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About Me</a></li>
+        <li><a href="#biodata" onclick="closeMenu()">Biodata</a></li>
+        <li><a href="#education" onclick="closeMenu()">Education</a></li>
+        <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+
+<!-- HOME -->
+
+<section id="home">
+
+    <div class="home-text">
+
+        <div class="subtitle">
+            WELCOME TO MY PERSONAL WEBSITE
+        </div>
+
+        <h1>Hello, I'm<br>
+            <span>Al Mutmainah</span>
+        </h1>
+
+        <h3>♡ You can call me Inang</h3>
+
+        <p>
+            Seorang mahasiswa Kewirausahaan yang berasal
+            dari Kabupaten Bima. Saya memiliki semangat
+            untuk terus belajar, mengembangkan kemampuan,
+            membangun pengalaman, dan meraih impian.
+            Mari mengenal lebih dekat tentang perjalanan saya.
+        </p>
+
+        <a href="#about" class="btn">About Me ♡</a>
+
+        <a href="#contact" class="btn btn-outline">
+            Contact
+        </a>
+
+    </div>
+
+    <div class="profile-frame">
+        <img src="WhatsApp Image 2026-12-12 at 15.00.58 (1).jpeg" alt="Foto Al Mutmainah">
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="section-title">
+        <h2>About Me</h2>
+        <p>A little story about myself ♡</p>
+    </div>
+
+    <div class="about-container">
+
+        <h3>Assalamu'alaikum, Nice to Meet You!</h3>
+
+        <p>
+            Halo semuanya! Perkenalkan, nama saya
+            <b>Al Mutmainah</b>, tetapi orang-orang biasanya
+            memanggil saya <b>Inang</b>.
+            Saya berasal dari Desa Nontotera, Kabupaten Bima,
+            Nusa Tenggara Barat.
+        </p>
+
+        <p>
+            Saya merupakan alumni MAN 1 Kota Bima.
+            Saat ini saya sedang melanjutkan pendidikan
+            di Universitas Islam Negeri Mataram,
+            Fakultas Ekonomi dan Bisnis Islam,
+            Program Studi Kewirausahaan.
+        </p>
+
+        <p>
+            Saya adalah pribadi yang senang mempelajari
+            hal-hal baru dan mengembangkan kemampuan diri.
+            Saya juga memiliki ketertarikan dalam bidang
+            pemasaran, komunikasi, dan dunia bisnis.
+        </p>
+
+        <p>
+            Bagi saya, setiap perjalanan memiliki proses,
+            setiap proses memiliki pembelajaran, dan
+            setiap langkah kecil merupakan bagian dari
+            perjalanan menuju kesuksesan.
+        </p>
+
+        <div class="quote">
+            "Believe in yourself, enjoy the process,
+            and never stop growing." ♡
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BIODATA -->
+
+<section id="biodata">
+
+    <div class="section-title">
+        <h2>My Biodata</h2>
+        <p>Get to know me better ♡</p>
+    </div>
+
+    <div class="bio-card">
+
+        <div class="bio-item">
+            <strong>Nama Lengkap</strong>
+            <span>Al Mutmainah</span>
+        </div>
+
+        <div class="bio-item">
+            <strong>Nama Panggilan</strong>
+            <span>Inang</span>
+        </div>
+
+        <div class="bio-item">
+            <strong>Asal Daerah</strong>
+            <span>Desa Nontotera, Bima</span>
+        </div>
+
+        <div class="bio-item">
+            <strong>Provinsi</strong>
+            <span>Nusa Tenggara Barat</span>
+        </div>
+
+        <div class="bio-item">
+            <strong>Alumni</strong>
+            <span>MAN 1 Kota Bima</span>
+        </div>
+
+        <div class="bio-item">
+            <strong>Perguruan Tinggi</strong>
+            <span>UIN Mataram</span>
+        </div>
+
+        <div class="bio-item">
+            <strong>Fakultas</strong>
+            <span>Ekonomi dan Bisnis Islam</span>
+        </div>
+
+        <div class="bio-item">
+            <strong>Program Studi</strong>
+            <span>Kewirausahaan</span>
+        </div>
+
+        <div class="bio-item">
+            <strong>Keahlian</strong>
+            <span>Sales Marketing</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <div class="section-title">
+        <h2>My Education</h2>
+        <p>My educational journey ♡</p>
+    </div>
+
+    <div class="education-container">
+
+        <div class="edu-card">
+            <span class="tag">Current Education</span>
+            <h3>Universitas Islam Negeri Mataram</h3>
+            <p>Fakultas Ekonomi dan Bisnis Islam</p>
+            <p>Program Studi Kewirausahaan</p>
+            <p>Mahasiswa Aktif</p>
+        </div>
+
+        <div class="edu-card">
+            <span class="tag">High School</span>
+            <h3>MAN 1 Kota Bima</h3>
+            <p>Alumni Madrasah Aliyah Negeri 1 Kota Bima.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="section-title">
+        <h2>My Skills</h2>
+        <p>My abilities and interests ♡</p>
+    </div>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <div class="icon">💼</div>
+            <h3>Sales Marketing</h3>
+            <p>
+                Mampu melakukan kegiatan pemasaran,
+                menawarkan produk, dan membangun
+                komunikasi dengan pelanggan.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">💬</div>
+            <h3>Communication</h3>
+            <p>
+                Memiliki ketertarikan dalam komunikasi
+                dan berinteraksi dengan orang lain.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">📈</div>
+            <h3>Business Interest</h3>
+            <p>
+                Tertarik mempelajari dunia bisnis,
+                kewirausahaan, dan pemasaran.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">🌷</div>
+            <h3>Creativity</h3>
+            <p>
+                Senang mengembangkan ide dan
+                mencoba hal-hal baru.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">📚</div>
+            <h3>Learning</h3>
+            <p>
+                Memiliki semangat untuk terus
+                belajar dan meningkatkan kemampuan.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">🤝</div>
+            <h3>Teamwork</h3>
+            <p>
+                Senang menjalin hubungan baik
+                dan bekerja sama dengan orang lain.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="section-title">
+        <h2>Get In Touch</h2>
+        <p>Let's connect with me ♡</p>
+    </div>
+
+    <div class="contact-box">
+
+        <p>
+            Terima kasih sudah berkunjung ke website pribadi saya.
+            Senang sekali bisa berbagi sedikit cerita tentang diri saya.
+            Jangan ragu untuk menghubungi saya melalui kontak berikut.
+        </p>
+
+        <a class="contact-item"
+           href="https://wa.me/6285337254613"
+           target="_blank">
+
+            <div class="contact-icon">📱</div>
+
+            <div>
+                <small>WhatsApp</small>
+                <strong>085337254613</strong>
+            </div>
+
+        </a>
+
+        <a class="contact-item"
+           href="mailto:almutmainah2006@gmail.com">
+
+            <div class="contact-icon">✉️</div>
+
+            <div>
+                <small>Email</small>
+                <strong>almutmainah2006@gmail.com</strong>
+            </div>
+
+        </a>
+
+        <a class="contact-item"
+           href="https://instagram.com/innnggg_"
+           target="_blank">
+
+            <div class="contact-icon">📸</div>
+
+            <div>
+                <small>Instagram</small>
+                <strong>@innnggg_</strong>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Al Mutmainah | Personal Website
+    </p>
+
+    <p>
+        Made with <span>♡</span> by Inang
+    </p>
+
+    <p>
+        Thank you for visiting my little space.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navLinks")
+    .classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navLinks")
+    .classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>
